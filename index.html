@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הפקת הצעת מחיר – לוס דנוס</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #b8924a;
+      --dark: #1c1c2e;
+      --text: #2d2d2d;
+      --muted: #666;
+      --bg: #f0ede8;
+      --card-bg: #fff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    /* ─── EDITOR BAR ─── */
+    .editor-bar {
+      background: var(--dark);
+      color: #fff;
+      padding: 18px 28px 20px;
+    }
+
+    .editor-bar h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .fields-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1 1 160px;
+      min-width: 130px;
+      max-width: 240px;
+    }
+
+    .field-group label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #8a8a9a;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .field-group input {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 13.5px;
+      direction: rtl;
+      transition: border-color .15s;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .print-btn {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 7px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-end;
+      white-space: nowrap;
+      transition: background .15s, transform .1s;
+    }
+
+    .print-btn:hover { background: #a07a38; }
+    .print-btn:active { transform: scale(0.97); }
+
+    .print-hint {
+      font-size: 11px;
+      color: #6a6a80;
+      margin-top: 10px;
+    }
+
+    /* ─── CONTRACT WRAPPER ─── */
+    .contract-wrapper {
+      padding: 32px 20px 50px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ─── CONTRACT ─── */
+    .contract {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 780px;
+      padding: 52px 58px 48px;
+      box-shadow: 0 6px 28px rgba(0,0,0,.13);
+      direction: rtl;
+      text-align: right;
+      position: relative;
+    }
+
+    /* Company Header */
+    .company-header {
+      text-align: center;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 2.5px solid var(--gold);
+    }
+
+    .company-name {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .company-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Event Details Box */
+    .event-details {
+      background: #faf8f4;
+      border-right: 4px solid var(--gold);
+      padding: 15px 18px;
+      margin-bottom: 26px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .event-details p {
+      font-size: 13.5px;
+      line-height: 1.95;
+      color: var(--text);
+    }
+
+    .event-details strong {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--dark);
+      padding-bottom: 7px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e4ddd4;
+    }
+
+    /* Bullet Lists */
+    .contract ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .contract ul li {
+      font-size: 13px;
+      line-height: 1.85;
+      padding-right: 18px;
+      position: relative;
+      color: #3a3a3a;
+    }
+
+    .contract ul li::before {
+      content: '•';
+      position: absolute;
+      right: 0;
+      color: var(--gold);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Notes */
+    .notes {
+      background: #fffdf0;
+      border: 1px solid #e8d89a;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.85;
+    }
+
+    /* Approval Clause */
+    .approval-clause {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.85;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px dashed #ccc;
+    }
+
+    .approval-clause strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    /* Payment Block */
+    .payment-block {
+      margin-top: 26px;
+      background: var(--dark);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .total-label {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .total-amount {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .payment-note {
+      font-size: 12px;
+      color: #8a8a9a;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    /* Signature Area */
+    .signature-area {
+      margin-top: 28px;
+      display: flex;
+      gap: 30px;
+    }
+
+    .sig-block {
+      flex: 1;
+    }
+
+    .sig-block .sig-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 36px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #bbb;
+      padding-top: 6px;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* ─── PRINT ─── */
+    @media print {
+      body { background: #fff; }
+      .editor-bar { display: none !important; }
+
+      .contract-wrapper {
+        padding: 0;
+      }
+
+      .contract {
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 18mm 22mm 18mm;
+        min-height: auto;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── EDITOR BAR ─── -->
+<div class="editor-bar">
+  <h1>לוס דנוס — הפקת הצעת מחיר</h1>
+  <div class="fields-row">
+    <div class="field-group">
+      <label>שם הלקוחות</label>
+      <input id="f-client" type="text" value="טליה ועידן מרציאנו">
+    </div>
+    <div class="field-group">
+      <label>תאריך האירוע</label>
+      <input id="f-date" type="text" value="20.8.26 יום חמישי">
+    </div>
+    <div class="field-group">
+      <label>מיקום האירוע</label>
+      <input id="f-location" type="text" value="אחוזה - בית חנן">
+    </div>
+    <div class="field-group">
+      <label>שעות הגעה – סיום</label>
+      <input id="f-hours" type="text" value="19:00 - 00:00">
+    </div>
+    <div class="field-group">
+      <label>סוג הצילום</label>
+      <input id="f-photo" type="text" value='מגנטים בגודל 7.5×10 ס"מ'>
+    </div>
+    <div class="field-group">
+      <label>אנשי צוות</label>
+      <input id="f-staff" type="text" value="צלמת ועורך גרפי">
+    </div>
+    <div class="field-group">
+      <label>סכום לתשלום (ש"ח)</label>
+      <input id="f-total" type="text" value="2,200">
+    </div>
+    <button class="print-btn" onclick="window.print()">הפק PDF</button>
+  </div>
+  <p class="print-hint">לחץ על "הפק PDF" ← בחלון ההדפסה בחר "שמור כ-PDF"</p>
+</div>
+
+<!-- ─── CONTRACT ─── -->
+<div class="contract-wrapper">
+  <div class="contract" id="contract">
+
+    <div class="company-header">
+      <div class="company-name">Los Danos</div>
+      <div class="company-sub">הפקת מגנטים מקצועית לאירועים</div>
+    </div>
+
+    <div class="event-details">
+      <p><strong>לכבוד:</strong> <span id="d-client"></span></p>
+      <p><strong>תאריך:</strong> <span id="d-date"></span></p>
+      <p><strong>מיקום האירוע:</strong> <span id="d-location"></span></p>
+      <p><strong>שעות ההגעה והסיום:</strong> <span id="d-hours"></span></p>
+      <p><strong>סוג הצילום:</strong> <span id="d-photo"></span></p>
+      <p><strong>אנשי צוות:</strong> <span id="d-staff"></span></p>
+    </div>
+
+    <div class="section-title">פרטי החבילה</div>
+    <ul>
+      <li>צילום לצורך הפקת מגנטים</li>
+      <li>עריכת כלל התמונות בצבע ובשחור-לבן</li>
+      <li>גרפיקאי מאחורי הקלעים לצורך הפקת מגנטים רציפה</li>
+      <li>עיצוב מסגרת אישית</li>
+      <li>הדפסת מגנטים ללא הגבלה בכמות</li>
+      <li>צילומי רינג לייט חופה וצילומי משפחות יודפסו בגודל 10×15 ס"מ</li>
+      <li>קישור אונליין לכלל התמונות</li>
+      <li>מתלה עץ מגנטי מעוצב</li>
+    </ul>
+
+    <div class="section-title">תנאים כלליים</div>
+    <ul>
+      <li>קיימת פוליסת ביטוח צד ג'.</li>
+      <li>הדפסת מגנטים ללא הגבלה, כל משתתף בצילום יקבל מגנט אישי.</li>
+      <li>עיצוב המסגרת יתבצע בהתאמה אישית לפי בחירת הלקוח ובהתאם לאופי האירוע.</li>
+      <li>התאמת הלוגו, הכיתוב והצבעים תתבצע מול הלקוח מראש.</li>
+      <li>הצילום יתבצע באמצעות ציוד מקצועי מסוג "מצלמת פול פריים" ומדפסת מקורית עם צבעים איכותיים.</li>
+      <li>קיים ציוד גיבוי מלא במקרה של תקלה.</li>
+      <li>תוספת של שעת צילום מעבר למוסכם (בכפוף לאישור הלקוח) תחויב בתשלום של 300 ש"ח לשעה.</li>
+      <li>אישור מייל זה מהווה סגירה והתקשרות מחייבת בין הצדדים.</li>
+    </ul>
+
+    <div class="section-title">ביטול עסקה</div>
+    <ul>
+      <li>ניתן לבטל את ההתקשרות עד 7 ימי עסקים ממועד אישור ההצעה (במייל או בוואטסאפ) - ללא עלות.</li>
+      <li>ביטול לאחר מועד זה יחייב את המזמין בתשלום של 50% מהסכום הכולל.</li>
+      <li>ביטול ביום האירוע יחייב בתשלום מלא (100%) של סכום העסקה.</li>
+      <li>לא ייגבה תשלום במקרה של ביטול עקב כוח עליון, מלחמה, מוות, נגיף קורונה, בכפוף לאסמכתאות מתאימות.</li>
+    </ul>
+
+    <div class="notes">
+      <p>* יש לוודא שהאולם מספק חדר להכנת המגנטים בתנאים בסיסים: שולחן, כיסא, מקור חשמל.</p>
+      <p>* קירוי מפני גשם / שמש ישירה.</p>
+    </div>
+
+    <div class="approval-clause">
+      <strong>אישור הצעת ההתקשרות ותחולתה</strong>
+      מרגע שליחת חוזה זה ללקוח, עומדת לרשותו תקופה של שלושה ימים לאשר את ההתקשרות.
+      אי אישור בתוך תקופה זו ייחשב לוויתור מצד הלקוח, ובמקרה זה רשאית נותנת השירות להתקשר עם לקוח אחר,
+      ללא כל התחייבות ללקוח המקורי. בנוסף, תוקפו של המחיר שבחוזה בטל, וייתכן שתידרש התאמת מחיר ועלויות
+      חדשות, בהתאם לשיקול דעתה הבלעדי של נותנת השירות.
+    </div>
+
+    <div class="payment-block">
+      <div>
+        <div class="total-label">סה"כ לתשלום</div>
+        <div class="total-amount"><span id="d-total"></span> ש"ח כולל מע"מ</div>
+        <div class="payment-note">תשלום יתבצע בתום האירוע.</div>
+      </div>
+    </div>
+
+    <div class="signature-area">
+      <div class="sig-block">
+        <div class="sig-label">על החתום: לוס דנוס</div>
+        <div class="sig-line">חתימה</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-label">אישור הזוג: <span id="d-client2"></span></div>
+        <div class="sig-line">חתימה</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const bindings = [
+    { from: 'f-client',   to: ['d-client', 'd-client2'] },
+    { from: 'f-date',     to: ['d-date'] },
+    { from: 'f-location', to: ['d-location'] },
+    { from: 'f-hours',    to: ['d-hours'] },
+    { from: 'f-photo',    to: ['d-photo'] },
+    { from: 'f-staff',    to: ['d-staff'] },
+    { from: 'f-total',    to: ['d-total'] },
+  ];
+
+  function sync() {
+    bindings.forEach(({ from, to }) => {
+      const val = document.getElementById(from).value;
+      to.forEach(id => { document.getElementById(id).textContent = val; });
+    });
+  }
+
+  document.querySelectorAll('.editor-bar input')
+    .forEach(el => el.addEventListener('input', sync));
+
+  sync();
+</script>
+
+</body>
+</html>
